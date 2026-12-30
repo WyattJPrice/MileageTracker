@@ -32,9 +32,9 @@ interface TodayCardProps {
 
 function PrimaryMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center gap-0.5 px-1">
-      <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-500">{label}</span>
-      <span className="font-mono text-[16px] font-semibold tabular-nums text-zinc-100 leading-tight">
+    <div className="flex flex-1 flex-col items-center gap-1 px-1">
+      <span className="live-label">{label}</span>
+      <span className="font-mono text-[length:calc(16px*var(--live-scale))] font-semibold leading-tight tabular-nums text-[var(--live-fg)]">
         {value}
       </span>
     </div>
@@ -43,9 +43,11 @@ function PrimaryMetric({ label, value }: { label: string; value: string }) {
 
 function SecondaryMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-1 flex-col items-center gap-0.5">
-      <span className="text-[10px] font-medium uppercase tracking-wider text-zinc-600">{label}</span>
-      <span className="font-mono text-sm tabular-nums text-zinc-300">{value}</span>
+    <div className="flex flex-1 flex-col items-center gap-1">
+      <span className="live-label-sm">{label}</span>
+      <span className="font-mono text-[length:calc(14px*var(--live-scale))] tabular-nums text-[var(--live-muted)]">
+        {value}
+      </span>
     </div>
   )
 }
@@ -55,10 +57,12 @@ function PaceBar({ pace, minPace, maxPace }: { pace: number; minPace: number; ma
   const pct = span > 0 ? 25 + 75 * ((maxPace - pace) / span) : 60
   return (
     <div className="flex h-5 items-center">
-      <div
-        className="h-[5px] rounded-full bg-neon"
-        style={{ width: `${Math.max(8, Math.min(100, pct))}%` }}
-      />
+      <div className="h-[3px] w-full bg-[var(--live-row-border)]">
+        <div
+          className="h-full bg-[var(--live-accent)]"
+          style={{ width: `${Math.max(8, Math.min(100, pct))}%` }}
+        />
+      </div>
     </div>
   )
 }
@@ -77,7 +81,11 @@ function SplitsTable({ intervals }: { intervals: ActivityInterval[] }) {
   }, [intervals])
 
   if (rows.length === 0) {
-    return <p className="text-sm text-zinc-600">No split data</p>
+    return (
+      <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">
+        No split data
+      </p>
+    )
   }
 
   // Under 20 splits: show HR + neon pace bar, two columns, no scrolling.
@@ -93,26 +101,24 @@ function SplitsTable({ intervals }: { intervals: ActivityInterval[] }) {
 
     return (
       <div
-        className="grid h-full grid-flow-col gap-x-4 gap-y-px"
+        className="live-splits-grid"
         style={{
-          gridAutoColumns: "minmax(0, 1fr)",
           gridTemplateRows: `repeat(${rowsPerCol}, minmax(0, 1fr))`,
         }}
       >
         {rows.map((r) => (
-          <div
-            key={r.index}
-            className="grid grid-cols-[1.1rem_3.2rem_2.8rem_1fr_2.1rem] items-center gap-1 border-b border-zinc-800/50 px-1"
-          >
-            <span className="font-mono text-[11px] tabular-nums text-zinc-600">#{r.index}</span>
-            <span className="font-mono text-[11px] tabular-nums text-zinc-400">
+          <div key={r.index} className="live-split-row">
+            <span className="font-mono text-[length:calc(11px*var(--live-scale))] tabular-nums text-[var(--live-faint)]">
+              #{r.index}
+            </span>
+            <span className="font-mono text-[length:calc(11px*var(--live-scale))] tabular-nums text-[var(--live-muted)]">
               {r.distanceMiles.toFixed(2)}
             </span>
-            <span className="font-mono text-[11px] font-semibold tabular-nums text-zinc-100">
+            <span className="font-mono text-[length:calc(11px*var(--live-scale))] font-semibold tabular-nums text-[var(--live-fg)]">
               {formatPaceSec(r.paceSec)}
             </span>
             <PaceBar pace={r.paceSec} minPace={minPace} maxPace={maxPace} />
-            <span className="font-mono text-[11px] tabular-nums text-right text-zinc-300">
+            <span className="text-right font-mono text-[length:calc(11px*var(--live-scale))] tabular-nums text-[var(--live-muted)]">
               {r.avgHr ?? "—"}
             </span>
           </div>
@@ -123,22 +129,23 @@ function SplitsTable({ intervals }: { intervals: ActivityInterval[] }) {
 
   return (
     <div
-      className="grid h-full grid-flow-col gap-x-3 gap-y-px"
+      className="live-dense-splits"
       style={{
-        gridAutoColumns: "minmax(0, 1fr)",
         gridTemplateRows: `repeat(${rowsPerCol}, minmax(0, 1fr))`,
       }}
     >
       {rows.map((r) => (
         <div
           key={r.index}
-          className="flex items-center justify-between gap-2 border-b border-zinc-800/50 px-1"
+          className="flex items-center justify-between gap-2 border-b border-[var(--live-row-border)] px-1"
         >
-          <span className="font-mono text-xs tabular-nums text-zinc-600">#{r.index}</span>
-          <span className="font-mono text-xs tabular-nums text-zinc-400">
+          <span className="font-mono text-[length:calc(12px*var(--live-scale))] tabular-nums text-[var(--live-faint)]">
+            #{r.index}
+          </span>
+          <span className="font-mono text-[length:calc(12px*var(--live-scale))] tabular-nums text-[var(--live-muted)]">
             {r.distanceMiles.toFixed(2)} mi
           </span>
-          <span className="font-mono text-xs font-semibold tabular-nums text-zinc-100">
+          <span className="font-mono text-[length:calc(12px*var(--live-scale))] font-semibold tabular-nums text-[var(--live-fg)]">
             {formatPaceSec(r.paceSec)}
           </span>
         </div>
@@ -175,47 +182,49 @@ export function TodayCard({ runs, isLoading }: TodayCardProps) {
   const stride = primary?.average_stride != null ? primary.average_stride.toFixed(2) : null
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-5 h-full flex flex-col overflow-hidden">
-      <p className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+    <div className="live-card live-card-pad">
+      <p className="live-label shrink-0">
         Today&apos;s Run{multiple ? "s" : ""}
       </p>
 
       {isLoading ? (
-        <div className="flex flex-1 flex-col justify-center space-y-3">
-          <div className="h-12 w-40 rounded bg-zinc-800 animate-pulse" />
-          <div className="h-4 w-24 rounded bg-zinc-800 animate-pulse" />
+        <div className="flex flex-1 flex-col justify-center gap-3 py-6">
+          <div className="live-skeleton h-[calc(48px*var(--live-scale))] w-40" />
+          <div className="live-skeleton h-4 w-24" />
         </div>
       ) : !hasRuns ? (
         <div className="flex flex-1 items-center">
-          <p className="text-sm text-zinc-600">No run recorded yet</p>
+          <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">
+            No run recorded yet
+          </p>
         </div>
       ) : (
-        <div className="flex flex-1 min-h-0 flex-col">
+        <div className="flex min-h-0 flex-1 flex-col">
           {/* Multiple runs: each run's distance, same big font, separated by a vertical line */}
           {multiple ? (
-            <div className="shrink-0 mt-1 flex items-center gap-3">
+            <div className="mt-1 flex shrink-0 items-center gap-3">
               {sorted.map((r, i) => (
                 <span key={r.id} className="flex items-center gap-3">
-                  {i > 0 && <span className="h-9 w-px bg-zinc-800" />}
-                  <span className="font-mono text-[36px] font-semibold tabular-nums text-zinc-100 leading-none">
+                  {i > 0 && <span className="h-9 w-px bg-[var(--live-border)]" />}
+                  <span className="font-mono text-[length:calc(36px*var(--live-scale))] font-semibold leading-none tabular-nums text-[var(--live-fg)]">
                     {r.distance_miles.toFixed(2)}
                   </span>
                 </span>
               ))}
-              <span className="text-[15px] text-zinc-400">mi</span>
+              <span className="text-[length:calc(15px*var(--live-scale))] text-[var(--live-muted)]">mi</span>
             </div>
           ) : (
             /* Single run: big mileage */
-            <div className="shrink-0 flex items-baseline gap-2 mt-1">
-              <span className="font-mono text-[36px] font-semibold tabular-nums text-zinc-100 leading-none">
+            <div className="mt-1 flex shrink-0 items-baseline gap-2">
+              <span className="font-mono text-[length:calc(36px*var(--live-scale))] font-semibold leading-none tabular-nums text-[var(--live-fg)]">
                 {totalMiles.toFixed(2)}
               </span>
-              <span className="text-[15px] text-zinc-400">mi</span>
+              <span className="text-[length:calc(15px*var(--live-scale))] text-[var(--live-muted)]">mi</span>
             </div>
           )}
 
           {/* Primary metrics row */}
-          <div className="shrink-0 mt-4 flex divide-x divide-zinc-800/70">
+          <div className="live-metrics mt-4 shrink-0">
             <PrimaryMetric label="Time" value={formatDuration(elapsed)} />
             <PrimaryMetric label="Avg Pace" value={avgPace} />
             <PrimaryMetric label="Avg HR" value={avgHr ? `${Math.round(avgHr)} bpm` : "—"} />
@@ -223,44 +232,46 @@ export function TodayCard({ runs, isLoading }: TodayCardProps) {
           </div>
 
           {/* Analytics area */}
-          <div className="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-[48%_52%] gap-3 mt-4">
-            <div className="min-h-0 flex flex-col">
-              <p className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                Heart Rate
-              </p>
-              <p className="shrink-0 mt-0.5 font-mono text-[15px] font-medium tabular-nums text-zinc-100">
+          <div className="mt-4 grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[48%_52%]">
+            <div className="flex min-h-0 flex-col">
+              <p className="live-label shrink-0">Heart Rate</p>
+              <p className="mt-1 shrink-0 font-mono text-[length:calc(15px*var(--live-scale))] font-medium tabular-nums text-[var(--live-fg)]">
                 {avgHr ? `${Math.round(avgHr)} bpm avg` : "—"}
               </p>
-              <div className="flex-1 min-h-0 mt-2">
+              <div className="mt-2 h-[180px] md:h-auto md:min-h-0 md:flex-1">
                 {primary?.stream ? (
                   <TodayRunChart stream={primary.stream} maxHeartrate={maxHr} />
                 ) : (
                   <div className="flex h-full items-center justify-center">
-                    <p className="text-sm text-zinc-600">No heart rate data</p>
+                    <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">
+                      No heart rate data
+                    </p>
                   </div>
                 )}
               </div>
             </div>
 
-              <div className="flex-1 min-h-0 overflow-hidden">
-                <p className="shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                  Splits
-                  {primary?.intervals && primary.intervals.length > 0 && (
-                    <span className="ml-1.5 text-zinc-600">· {primary.intervals.length}</span>
-                  )}
-                </p>
-                <div className="mt-2 h-[calc(100%-1.25rem)] min-h-0">
-                  {primary?.intervals && primary.intervals.length > 0 ? (
-                    <SplitsTable intervals={primary.intervals} />
-                  ) : (
-                    <p className="text-sm text-zinc-600">No split data</p>
-                  )}
-                </div>
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+              <p className="live-label shrink-0">
+                Splits
+                {primary?.intervals && primary.intervals.length > 0 && (
+                  <span className="ml-1.5 text-[var(--live-dim)]">· {primary.intervals.length}</span>
+                )}
+              </p>
+              <div className="mt-2 min-h-0 md:flex-1">
+                {primary?.intervals && primary.intervals.length > 0 ? (
+                  <SplitsTable intervals={primary.intervals} />
+                ) : (
+                  <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">
+                    No split data
+                  </p>
+                )}
               </div>
+            </div>
           </div>
 
           {/* Bottom secondary metrics */}
-          <div className="shrink-0 border-t border-zinc-800 pt-3 mt-3 flex">
+          <div className="live-secondary mt-3 shrink-0 border-t border-[var(--live-row-border)] pt-3">
             <SecondaryMetric label="Cadence" value={cadence != null ? `${cadence} spm` : "—"} />
             <SecondaryMetric label="Stride" value={stride != null ? `${stride} m` : "—"} />
             <SecondaryMetric label="Moving Time" value={formatDuration(moving)} />

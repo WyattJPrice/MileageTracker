@@ -173,3 +173,197 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(-90deg); }
 }
+
+/* ── Live dashboard — quiz-site inspired dark UI ───────────── */
+
+.live-dash {
+  --live-scale: 1;
+  --live-bg: oklch(0.145 0 0);
+  --live-card: oklch(0.205 0 0);
+  --live-fg: oklch(0.985 0 0);
+  --live-muted: oklch(0.708 0 0);
+  --live-dim: oklch(0.556 0 0);
+  --live-faint: oklch(0.439 0 0);
+  --live-border: oklch(1 0 0 / 10%);
+  --live-border-strong: oklch(1 0 0 / 22%);
+  --live-row-border: oklch(1 0 0 / 8%);
+  --live-skeleton: oklch(1 0 0 / 8%);
+  --live-accent: #00d69b;
+  --live-accent-soft: rgb(0 214 155 / 0.12);
+  --live-accent-border: rgb(0 214 155 / 0.35);
+  background: var(--live-bg);
+  color: var(--live-fg);
+  font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* Scale the dashboard for large TVs / 4K displays, preserving card layout. */
+@media (min-width: 2000px) and (min-height: 1150px) {
+  .live-dash { --live-scale: 1.15; }
+}
+@media (min-width: 2560px) and (min-height: 1350px) {
+  .live-dash { --live-scale: 1.35; }
+}
+@media (min-width: 3200px) and (min-height: 1700px) {
+  .live-dash { --live-scale: 1.55; }
+}
+@media (min-width: 3840px) and (min-height: 2000px) {
+  .live-dash { --live-scale: 1.72; }
+}
+
+.live-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(1600px * var(--live-scale));
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.live-card {
+  background: var(--live-card);
+  border: 1px solid var(--live-border);
+  border-radius: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.live-card-pad {
+  padding: calc(20px * var(--live-scale));
+}
+@media (max-width: 639px) {
+  .live-card-pad { padding: 16px; }
+}
+
+.live-label {
+  font-size: calc(11px * var(--live-scale));
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--live-muted);
+}
+
+.live-label-sm {
+  font-size: calc(10px * var(--live-scale));
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--live-dim);
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.live-skeleton {
+  background: var(--live-skeleton);
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+.live-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: calc(12px * var(--live-scale));
+}
+@media (min-width: 640px) {
+  .live-metrics {
+    display: flex;
+    row-gap: 0;
+  }
+  .live-metrics > * + * {
+    border-left: 1px solid var(--live-row-border);
+  }
+}
+
+.live-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: calc(12px * var(--live-scale));
+}
+@media (min-width: 376px) {
+  .live-secondary {
+    display: flex;
+    row-gap: 0;
+  }
+}
+
+.live-week-num {
+  font-size: calc(15px * var(--live-scale));
+}
+@media (max-width: 380px) {
+  .live-week-num {
+    font-size: calc(13px * var(--live-scale));
+  }
+}
+@media (min-width: 640px) {
+  .live-week-num {
+    font-size: calc(20px * var(--live-scale));
+  }
+}
+
+.live-split-row {
+  display: grid;
+  grid-template-columns:
+    calc(24px * var(--live-scale))
+    calc(52px * var(--live-scale))
+    calc(46px * var(--live-scale))
+    minmax(0, 1fr)
+    calc(34px * var(--live-scale));
+  align-items: center;
+  column-gap: calc(4px * var(--live-scale));
+  border-bottom: 1px solid var(--live-row-border);
+  padding-inline: calc(4px * var(--live-scale));
+}
+
+.live-splits-grid,
+.live-dense-splits {
+  display: grid;
+  height: 100%;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: calc(16px * var(--live-scale));
+}
+.live-dense-splits {
+  column-gap: calc(12px * var(--live-scale));
+}
+
+/* On phones, stack detailed splits in one column and dense splits in two. */
+@media (max-width: 767px) {
+  .live-splits-grid {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: none !important;
+    grid-auto-flow: row;
+  }
+  .live-dense-splits {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-flow: row;
+  }
+}
+
+.live-chart .recharts-cartesian-axis-tick-value {
+  font-size: calc(10px * var(--live-scale)) !important;
+}
+.live-chart .recharts-label-list text {
+  font-size: calc(16px * var(--live-scale)) !important;
+}
+@media (max-width: 639px) {
+  .live-chart .recharts-cartesian-axis-tick-value {
+    font-size: 9px !important;
+  }
+  .live-chart .recharts-label-list text {
+    font-size: 10px !important;
+  }
+}
+@media (max-width: 380px) {
+  .live-chart .recharts-label-list text {
+    font-size: 8px !important;
+  }
+}

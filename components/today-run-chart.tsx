@@ -5,7 +5,8 @@ import { ComposedChart, Line, ReferenceDot, ResponsiveContainer, XAxis, YAxis } 
 import type { ActivityStream } from "@/lib/types"
 
 const HR_COLOR = "#00d69b"
-const PACE_COLOR = "#71717a"
+const PACE_COLOR = "oklch(0.556 0 0)"
+const CARD_BG = "oklch(0.205 0 0)"
 
 interface TodayRunChartProps {
   stream: ActivityStream
@@ -78,7 +79,7 @@ export function TodayRunChart({ stream, maxHeartrate }: TodayRunChartProps) {
   if (data.length < 2) return null
 
   return (
-    <div className="h-full w-full">
+    <div className="live-chart h-full w-full">
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart
           data={data}
@@ -89,11 +90,11 @@ export function TodayRunChart({ stream, maxHeartrate }: TodayRunChartProps) {
             type="number"
             domain={[0, maxMile]}
             ticks={mileTicks}
-            tickFormatter={(v: number) => `${v}mi`}
+            tickFormatter={(v: number) => `${v}`}
             tickLine={false}
             axisLine={false}
             tickMargin={6}
-            tick={{ fill: "var(--color-muted-foreground)", fontSize: 9 }}
+            tick={{ fill: "oklch(0.556 0 0)", fontSize: 9 }}
           />
           <YAxis
             yAxisId="hr"
@@ -103,7 +104,7 @@ export function TodayRunChart({ stream, maxHeartrate }: TodayRunChartProps) {
             axisLine={false}
             width={24}
             tickMargin={2}
-            tick={{ fill: "var(--color-muted-foreground)", fontSize: 9 }}
+            tick={{ fill: "oklch(0.556 0 0)", fontSize: 9 }}
           />
           <YAxis yAxisId="pace" hide domain={["auto", "auto"]} />
 
@@ -114,8 +115,8 @@ export function TodayRunChart({ stream, maxHeartrate }: TodayRunChartProps) {
               y={stats.peak}
               r={3.5}
               fill={HR_COLOR}
-              stroke="#18181b"
-              strokeWidth={1.5}
+              stroke={CARD_BG}
+              strokeWidth={2}
               label={{
                 value: `${stats.peak}`,
                 position: "top",

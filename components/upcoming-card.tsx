@@ -45,26 +45,30 @@ function formatEventDate(dateStr: string): string {
 
 export function UpcomingCard({ events, isLoading }: UpcomingCardProps) {
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-5 h-full flex flex-col overflow-hidden">
-      <p className="mb-3 shrink-0 text-[11px] font-medium uppercase tracking-wider text-zinc-500">Upcoming</p>
+    <div className="live-card live-card-pad">
+      <p className="live-label mb-3 shrink-0">Upcoming</p>
 
       {isLoading ? (
         <div className="space-y-3">
           {[1, 2, 3].map((i) => (
             <div key={i} className="space-y-1">
-              <div className="h-3 w-16 rounded bg-zinc-800 animate-pulse" />
-              <div className="h-4 w-40 rounded bg-zinc-800 animate-pulse" />
+              <div className="live-skeleton h-3 w-16" />
+              <div className="live-skeleton h-4 w-40" />
             </div>
           ))}
         </div>
       ) : events.length === 0 ? (
-        <p className="text-sm text-zinc-600">No upcoming workouts</p>
+        <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">
+          No upcoming workouts
+        </p>
       ) : (
-        <div className="space-y-4 overflow-y-auto min-h-0 pr-1">
+        <div className="min-h-0 space-y-[calc(16px*var(--live-scale))] overflow-y-auto pr-1">
           {groupByDate(events).map(({ date, items }) => (
             <div key={date}>
-              <p className="mb-1.5 text-xs text-zinc-500">{formatEventDate(date)}</p>
-              <div className="space-y-3">
+              <p className="mb-[calc(6px*var(--live-scale))] text-[length:calc(11px*var(--live-scale))] font-semibold uppercase tracking-[0.1em] text-[var(--live-dim)]">
+                {formatEventDate(date)}
+              </p>
+              <div className="space-y-[calc(12px*var(--live-scale))]">
                 {items.map((e, i) => {
                   const isRest = /rest\s*day/i.test(e.summary)
                   const isRace = /race/i.test(e.summary)
@@ -78,14 +82,20 @@ export function UpcomingCard({ events, isLoading }: UpcomingCardProps) {
                   return (
                     <div key={i} className="space-y-0.5">
                       {isRest ? (
-                        <p className="text-sm italic text-zinc-600">Rest day</p>
+                        <p className="text-[length:calc(14px*var(--live-scale))] italic text-[var(--live-dim)]">
+                          Rest day
+                        </p>
                       ) : isRace ? (
-                        <p className="text-sm font-medium text-neon">{e.summary}</p>
+                        <p className="text-[length:calc(14px*var(--live-scale))] font-medium text-[var(--live-accent)]">
+                          {e.summary}
+                        </p>
                       ) : (
-                        <p className="text-sm font-medium text-zinc-200">{e.summary}</p>
+                        <p className="text-[length:calc(14px*var(--live-scale))] font-medium text-[var(--live-fg)]">
+                          {e.summary}
+                        </p>
                       )}
                       {!isRest && desc && (
-                        <p className="text-xs text-zinc-500 leading-relaxed line-clamp-3">
+                        <p className="line-clamp-3 text-[length:calc(12px*var(--live-scale))] leading-relaxed text-[var(--live-muted)]">
                           {desc}
                         </p>
                       )}

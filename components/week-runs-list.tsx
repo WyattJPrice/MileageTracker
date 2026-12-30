@@ -45,25 +45,25 @@ export function WeekRunsList({ runs, isLoading, upcomingEvents = [] }: WeekRunsL
   }, 0)
 
   return (
-    <div className="rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 h-full flex flex-col">
-      <div className="mb-2 shrink-0 flex items-center justify-between">
-        <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">This Week</p>
-        <div className="flex items-center gap-3 font-mono text-sm tabular-nums">
+    <div className="live-card px-[calc(12px*var(--live-scale))] py-[calc(12px*var(--live-scale))] sm:px-[calc(16px*var(--live-scale))]">
+      <div className="mb-2 flex shrink-0 items-center justify-between">
+        <p className="live-label">This Week</p>
+        <div className="flex items-center gap-3 font-mono text-[length:calc(13px*var(--live-scale))] tabular-nums">
           {plannedTotal > 0 && (
-            <span className="text-zinc-600">{plannedTotal.toFixed(1)} planned</span>
+            <span className="text-[var(--live-dim)]">{plannedTotal.toFixed(1)} planned</span>
           )}
           {totalMiles > 0 && (
-            <span className="text-zinc-100">{totalMiles.toFixed(1)} mi</span>
+            <span className="font-medium text-[var(--live-accent)]">{totalMiles.toFixed(1)} mi</span>
           )}
         </div>
       </div>
 
-      <div className="flex-1 min-h-0 grid grid-cols-7 content-center gap-1">
+      <div className="grid min-h-0 flex-1 grid-cols-7 content-center gap-0.5 sm:gap-1">
         {isLoading
           ? Array.from({ length: 7 }, (_, i) => (
-              <div key={i} className="flex flex-col items-center justify-center gap-1.5 rounded-[10px] py-1 px-1">
-                <div className="h-2.5 w-8 rounded bg-zinc-800 animate-pulse" />
-                <div className="h-6 w-10 rounded bg-zinc-800 animate-pulse" />
+              <div key={i} className="flex flex-col items-center justify-center gap-1.5 px-1 py-1">
+                <div className="live-skeleton h-2.5 w-8" />
+                <div className="live-skeleton h-6 w-10" />
               </div>
             ))
           : week.map((date) => {
@@ -76,26 +76,32 @@ export function WeekRunsList({ runs, isLoading, upcomingEvents = [] }: WeekRunsL
               return (
                 <div
                   key={date}
-                  className={`flex flex-col items-center justify-center rounded-[10px] py-1 px-1 ${
-                    isToday ? "bg-[#27272A]" : ""
+                  className={`flex flex-col items-center justify-center border px-0.5 py-[calc(4px*var(--live-scale))] sm:px-1 ${
+                    isToday
+                      ? "border-[var(--live-accent-border)] bg-[var(--live-accent-soft)]"
+                      : "border-transparent"
                   }`}
                 >
                   <span
-                    className={`text-sm font-medium ${
-                      isToday ? "text-neon" : isFuture ? "text-zinc-600" : "text-zinc-500"
+                    className={`text-[length:calc(13px*var(--live-scale))] font-medium ${
+                      isToday
+                        ? "text-[var(--live-accent)]"
+                        : isFuture
+                          ? "text-[var(--live-dim)]"
+                          : "text-[var(--live-muted)]"
                     }`}
                   >
                     {dayLabel}
                   </span>
                   <span
-                    className={`mt-1 font-mono text-xl font-semibold tabular-nums leading-none ${
+                    className={`live-week-num mt-[calc(4px*var(--live-scale))] font-mono font-semibold leading-none tabular-nums ${
                       mi
-                        ? "text-zinc-100"
+                        ? "text-[var(--live-fg)]"
                         : plannedMi
-                          ? "text-zinc-600"
+                          ? "text-[var(--live-dim)]"
                           : isFuture
-                            ? "text-zinc-700"
-                            : "text-zinc-600"
+                            ? "text-[var(--live-faint)]"
+                            : "text-[var(--live-dim)]"
                     }`}
                   >
                     {mi ? mi.toFixed(1) : plannedMi ? plannedMi.toFixed(1) : "—"}

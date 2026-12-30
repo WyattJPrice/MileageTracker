@@ -115,15 +115,15 @@ export function LiveDashboard() {
   }, [testRuns, chartActivities])
 
   return (
-    <div className="bg-zinc-950 flex flex-col p-4 lg:p-6 lg:h-[100dvh] lg:overflow-hidden">
-      <div className="mx-auto w-full max-w-[1600px] flex flex-col flex-1 lg:min-h-0 lg:px-4">
-        <header className="mb-4 lg:mb-5 shrink-0 flex items-center justify-between">
-          <h1 className="text-base font-semibold tracking-tight text-zinc-300 lg:text-lg">
-            Wyatt&apos;s Training
+    <div className="live-dash flex min-h-[100dvh] flex-col p-[calc(16px*var(--live-scale))] lg:h-[100dvh] lg:min-h-0 lg:overflow-hidden lg:p-[calc(24px*var(--live-scale))]">
+      <div className="live-shell lg:min-h-0 lg:px-[calc(16px*var(--live-scale))]">
+        <header className="mb-[calc(16px*var(--live-scale))] flex shrink-0 items-center justify-between lg:mb-[calc(20px*var(--live-scale))]">
+          <h1 className="text-[length:calc(18px*var(--live-scale))] font-bold tracking-tight text-[var(--live-fg)]">
+            Wyatt&apos;s Training<span className="text-[var(--live-accent)]">.</span>
           </h1>
           {lastUpdated && (
-            <div className="flex items-center gap-2 text-[11px] text-zinc-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-neon" />
+            <div className="flex items-center gap-2 font-mono text-[length:calc(11px*var(--live-scale))] text-[var(--live-muted)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--live-accent)]" />
               Updated {timeAgo(lastUpdated)}
             </div>
           )}
@@ -135,24 +135,24 @@ export function LiveDashboard() {
           /* Run completed: 66/34 two-column. Today's Run is the dominant card on the left with
              This Week underneath; right column has a compact Today's Workout and tall Upcoming.
              Last 8 Weeks spans full width below. */
-          <div className="flex flex-col gap-3.5 lg:flex-1 lg:min-h-0 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-4">
-            <div className="flex flex-col gap-3.5 lg:min-h-0">
-              <div className="lg:flex-1 lg:min-h-0">
+          <div className="flex flex-col gap-[calc(14px*var(--live-scale))] lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-[calc(16px*var(--live-scale))]">
+            <div className="flex flex-col gap-[calc(14px*var(--live-scale))] lg:min-h-0">
+              <div className="lg:min-h-0 lg:flex-1">
                 <TodayCard runs={displayTodayRuns} isLoading={todayLoading} />
               </div>
-              <div className="lg:h-[104px] lg:shrink-0">
+              <div className="lg:h-[calc(104px*var(--live-scale))] lg:shrink-0">
                 <WeekRunsList runs={displayWeekRuns} isLoading={isLoadingWeek} upcomingEvents={upcoming} />
               </div>
             </div>
 
-            <div className="flex flex-col gap-3.5 lg:min-h-0">
-              <div className="lg:h-[124px] lg:shrink-0">
+            <div className="flex flex-col gap-[calc(14px*var(--live-scale))] lg:min-h-0">
+              <div className="lg:h-[calc(124px*var(--live-scale))] lg:shrink-0">
                 <TodayWorkoutCard
                   events={todayWorkoutEvents}
                   isLoading={isLoadingUpcoming}
                 />
               </div>
-              <div className="lg:flex-1 lg:min-h-0">
+              <div className="lg:min-h-0 lg:flex-1">
                 <UpcomingCard events={upcomingEvents} isLoading={isLoadingUpcoming} />
               </div>
             </div>
@@ -160,7 +160,7 @@ export function LiveDashboard() {
         ) : (
           /* No run: 2x2 grid. Today's Run + This Week on the top row, Today's Workout + Upcoming below.
              Top row sized up, middle row (Workout + Upcoming) shrunk, Last 8 Weeks enlarged below. */
-          <div className="flex flex-col gap-3.5 lg:flex-1 lg:min-h-0 lg:grid lg:grid-cols-2 lg:grid-rows-[0.45fr_1.3fr] lg:gap-3.5">
+          <div className="flex flex-col gap-[calc(14px*var(--live-scale))] lg:min-h-0 lg:flex-1 lg:grid lg:grid-cols-2 lg:grid-rows-[0.45fr_1.3fr] lg:gap-[calc(14px*var(--live-scale))]">
             <div className="lg:min-h-0">
               <TodayCard runs={displayTodayRuns} isLoading={todayLoading} />
             </div>
@@ -181,20 +181,22 @@ export function LiveDashboard() {
         )}
 
         <div
-          className={`mt-3.5 lg:shrink-0 lg:mt-4 ${
-            hasTodayRun ? "lg:h-[240px]" : "lg:h-[290px]"
+          className={`mt-[calc(14px*var(--live-scale))] lg:mt-[calc(16px*var(--live-scale))] lg:shrink-0 ${
+            hasTodayRun
+              ? "lg:h-[calc(240px*var(--live-scale))]"
+              : "lg:h-[calc(290px*var(--live-scale))]"
           }`}
         >
-          <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 h-full flex flex-col">
-            <p className="mb-2 shrink-0 text-xs font-medium uppercase tracking-wider text-zinc-500">
+          <div className="live-card p-[calc(16px*var(--live-scale))]">
+            <p className="live-label mb-[calc(8px*var(--live-scale))] shrink-0">
               Last 8 Weeks
             </p>
             {isLoadingChart ? (
               <div className="flex flex-1 items-center justify-center">
-                <p className="text-sm text-zinc-600">Loading…</p>
+                <p className="text-[length:calc(14px*var(--live-scale))] text-[var(--live-dim)]">Loading…</p>
               </div>
             ) : (
-              <div className="flex-1 min-h-0">
+              <div className="h-[220px] min-h-0 lg:h-auto lg:flex-1">
                 <EightWeekChart activities={displayChartActivities} />
               </div>
             )}
